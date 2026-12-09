@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        font-size: 11px;
+        color: #111;
+        margin: 0 2mm;
+      }
+
+      h3 {
+        font-size: 12px;
+        margin: 0 0 6px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+      th,
+      td {
+        border: 1px solid #434242;
+        padding: 4px 3px;
+        font-size: 10px;
+        word-wrap: break-word;
+        overflow-wrap: anywhere;
+      }
+      th {
+        text-align: center;
+      }
+      thead {
+        display: table-header-group;
+      }
+      tr {
+        page-break-inside: avoid;
+      }
+
+      table.info {
+        margin-bottom: 10px;
+      }
+      table.info td {
+        border: none;
+        padding: 3px 7px;
+        font-size: 12px;
+      }
+      table.info td.field {
+        font-weight: 700;
+      }
+
+      table.items td {
+        height: 8mm;
+      }
+      .c {
+        text-align: center;
+      }
+      .r {
+        text-align: right;
+      }
+      .total td {
+        font-weight: 700;
+        font-size: 11px;
+      }
+    </style>
+  </head>
+  <body>
+    <h3>Inbound Information</h3>
+    <table class="info">
+      <colgroup>
+        <col style="width: 18%" />
+        <col style="width: 32%" />
+        <col style="width: 18%" />
+        <col style="width: 32%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <td class="field">Client Name:</td>
+          <td>{{ clientName }}</td>
+          <td class="field">Date Created:</td>
+          <td>{{ dateCreated }}</td>
+        </tr>
+        <tr>
+          <td class="field">Inbound Reference No.:</td>
+          <td>{{ inboundReferenceNo }}</td>
+          <td class="field">Date Received:</td>
+          <td>{{ dateReceived }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Delivery Information</h3>
+    <table class="info">
+      <colgroup>
+        <col style="width: 18%" />
+        <col style="width: 32%" />
+        <col style="width: 18%" />
+        <col style="width: 32%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <td class="field">Supplier:</td>
+          <td>{{ supplier }}</td>
+          <td class="field">Trucking:</td>
+          <td>{{ trucking }}</td>
+        </tr>
+        <tr>
+          <td class="field">Plate No.:</td>
+          <td>{{ plateNo }}</td>
+          <td class="field">Container No.:</td>
+          <td>{{ containerNo }}</td>
+        </tr>
+        <tr>
+          <td class="field">Driver Name:</td>
+          <td colspan="3">{{ driverName }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Transaction Items:</h3>
+    <table class="items">
+      <colgroup>
+        <col style="width: 3%" />
+        <col style="width: 6%" />
+        <col style="width: 6%" />
+        <col style="width: 12%" />
+        <col style="width: 4%" />
+        <col style="width: 4%" />
+        <col style="width: 4%" />
+        <col style="width: 5%" />
+        <col style="width: 4%" />
+        <col style="width: 4%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 14%" />
+        <col style="width: 6%" />
+        <col style="width: 5%" />
+        <col style="width: 9%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Line #</th>
+          <th>MDLI Product Code</th>
+          <th>Client Product Code</th>
+          <th>Item Description</th>
+          <th>Width (cm)</th>
+          <th>Height (cm)</th>
+          <th>Length (cm)</th>
+          <th>Net Weight (kg)</th>
+          <th>QTY</th>
+          <th>UOM</th>
+          <th>Production</th>
+          <th>Expiration</th>
+          <th>Batch/Lot No.</th>
+          <th>Storage Type</th>
+          <th>Status</th>
+          <th>Remarks</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#transactionItems}}
+        <tr>
+          <td class="c">{{ lineNo }}</td>
+          <td class="c">{{ mDLIProductCode }}</td>
+          <td class="c">{{ clientProductCode }}</td>
+          <td>{{ itemDescription }}</td>
+          <td class="c">{{ widthCm }}</td>
+          <td class="c">{{ heightCm }}</td>
+          <td class="c">{{ lengthCm }}</td>
+          <td class="c">{{ netWeightKG }}</td>
+          <td class="c">{{ quantity }}</td>
+          <td class="c">{{ uOM }}</td>
+          <td class="c">{{ production }}</td>
+          <td class="c">{{ expiration }}</td>
+          <td>{{ batchLotNo }}</td>
+          <td class="c">{{ storageType }}</td>
+          <td class="c">{{ status }}</td>
+          <td>{{ remarks }}</td>
+        </tr>
+        {{/transactionItems}}
+        <tr class="total">
+          <td colspan="8" class="r">TOTAL</td>
+          <td class="c">{{ totalQuantity }}</td>
+          <td colspan="7"></td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>
