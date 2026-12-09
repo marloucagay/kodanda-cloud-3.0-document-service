@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        font-size: 11px;
+        color: #111;
+        margin: 0 2mm;
+      }
+
+      h3 {
+        font-size: 12px;
+        margin: 0 0 6px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+      th,
+      td {
+        border: 1px solid #434242;
+        padding: 4px 3px;
+        font-size: 9px;
+        word-wrap: break-word;
+        overflow-wrap: anywhere;
+      }
+      th {
+        text-align: center;
+      }
+      thead {
+        display: table-header-group;
+      }
+      tr {
+        page-break-inside: avoid;
+      }
+
+      table.info {
+        margin-bottom: 6px;
+      }
+      table.info td {
+        border: none;
+        padding: 3px 7px;
+        font-size: 11px;
+      }
+      table.info td.field {
+        font-weight: 700;
+      }
+
+      /* Side-by-side Pick-Up / Delivery sites */
+      table.side {
+        margin-bottom: 6px;
+      }
+      table.side > tbody > tr > td {
+        border: none;
+        padding: 0 6px 0 0;
+        vertical-align: top;
+        width: 50%;
+      }
+      table.side > tbody > tr > td + td {
+        padding: 0 0 0 6px;
+      }
+      table.side table.info {
+        margin-bottom: 0;
+      }
+      table.side h4 {
+        font-size: 11px;
+        margin: 4px 0 4px 7px;
+      }
+
+      table.items td {
+        height: 8mm;
+      }
+      .c {
+        text-align: center;
+      }
+      .r {
+        text-align: right;
+      }
+      .total td {
+        font-weight: 700;
+        font-size: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h3>Outbound Information</h3>
+    <table class="info">
+      <colgroup>
+        <col style="width: 18%" />
+        <col style="width: 32%" />
+        <col style="width: 18%" />
+        <col style="width: 32%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <td class="field">Client Name:</td>
+          <td>{{ clientName }}</td>
+          <td class="field">Date Created:</td>
+          <td>{{ dateCreated }}</td>
+        </tr>
+        <tr>
+          <td class="field">Outbound Reference No.:</td>
+          <td colspan="3">{{ outboundReferenceNo }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Order Information</h3>
+    <table class="info">
+      <colgroup>
+        <col style="width: 18%" />
+        <col style="width: 32%" />
+        <col style="width: 18%" />
+        <col style="width: 32%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <td class="field">Date Processed:</td>
+          <td>{{ dateProcessed }}</td>
+          <td class="field">Order No.:</td>
+          <td>{{ orderNo }}</td>
+        </tr>
+        <tr>
+          <td class="field">Sales Invoice No.:</td>
+          <td colspan="3">{{ salesInvoiceNo }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Batch Information</h3>
+    <table class="info">
+      <colgroup>
+        <col style="width: 18%" />
+        <col style="width: 32%" />
+        <col style="width: 18%" />
+        <col style="width: 32%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <td class="field">Batch No.:</td>
+          <td>{{ batchNo }}</td>
+          <td class="field">Batch Description:</td>
+          <td>{{ batchDescription }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Delivery Information:</h3>
+    <table class="side">
+      <tbody>
+        <tr>
+          <!-- LEFT: Pick-Up Site -->
+          <td>
+            <h4>Pick-Up Site Information</h4>
+            <table class="info">
+              <colgroup>
+                <col style="width: 32%" />
+                <col style="width: 68%" />
+              </colgroup>
+              <tbody>
+                <tr>
+                  <td class="field">Pick-Up Site:</td>
+                  <td>{{ pickUpSite.name }}</td>
+                </tr>
+                <tr>
+                  <td class="field">Address:</td>
+                  <td>{{ pickUpSite.address }}</td>
+                </tr>
+                <tr>
+                  <td class="field">Contact Person:</td>
+                  <td>{{ pickUpSite.contactPerson }}</td>
+                </tr>
+                <tr>
+                  <td class="field">Contact Number:</td>
+                  <td>{{ pickUpSite.contactNo }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+
+          <!-- RIGHT: Delivery Site -->
+          <td>
+            <h4>Delivery Site Information</h4>
+            <table class="info">
+              <colgroup>
+                <col style="width: 32%" />
+                <col style="width: 68%" />
+              </colgroup>
+              <tbody>
+                <tr>
+                  <td class="field">Delivery Site:</td>
+                  <td>{{ deliverySite.name }}</td>
+                </tr>
+                <tr>
+                  <td class="field">Address:</td>
+                  <td>{{ deliverySite.address }}</td>
+                </tr>
+                <tr>
+                  <td class="field">Contact Person:</td>
+                  <td>{{ deliverySite.contactPerson }}</td>
+                </tr>
+                <tr>
+                  <td class="field">Contact Number:</td>
+                  <td>{{ deliverySite.contactNo }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Transaction Items:</h3>
+
+    {{#hasPicks}}
+    <!-- OUTBOUND TABLE (with picks) -->
+    <table class="items">
+      <colgroup>
+        <col style="width: 3%" />
+        <col style="width: 6%" />
+        <col style="width: 6%" />
+        <col style="width: 11%" />
+        <col style="width: 4%" />
+        <col style="width: 4%" />
+        <col style="width: 4%" />
+        <col style="width: 4%" />
+        <col style="width: 4%" />
+        <col style="width: 4%" />
+        <col style="width: 3%" />
+        <col style="width: 6%" />
+        <col style="width: 6%" />
+        <col style="width: 14%" />
+        <col style="width: 6%" />
+        <col style="width: 5%" />
+        <col style="width: 10%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Line #</th>
+          <th>MDLI Product Code</th>
+          <th>Client Product Code</th>
+          <th>Item Description</th>
+          <th>Width (cm)</th>
+          <th>Height (cm)</th>
+          <th>Length (cm)</th>
+          <th>Net Weight (kg)</th>
+          <th>Required Qty</th>
+          <th>Picked Qty</th>
+          <th>UOM</th>
+          <th>Production</th>
+          <th>Expiration</th>
+          <th>Batch/Lot No.</th>
+          <th>Storage Type</th>
+          <th>Status</th>
+          <th>Remarks</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#transactionItems}}
+        <tr>
+          {{#isFirst}}
+          <td class="c" rowspan="{{ rowSpan }}">{{ lineNo }}</td>
+          <td class="c" rowspan="{{ rowSpan }}">{{ mDLIProductCode }}</td>
+          <td class="c" rowspan="{{ rowSpan }}">{{ clientProductCode }}</td>
+          <td rowspan="{{ rowSpan }}">{{ itemDescription }}</td>
+          <td class="c" rowspan="{{ rowSpan }}">{{ widthCm }}</td>
+          <td class="c" rowspan="{{ rowSpan }}">{{ heightCm }}</td>
+          <td class="c" rowspan="{{ rowSpan }}">{{ lengthCm }}</td>
+          <td class="c" rowspan="{{ rowSpan }}">{{ netWeightKG }}</td>
+          <td class="c" rowspan="{{ rowSpan }}">{{ quantity }}</td>
+          {{/isFirst}}
+          <td class="c">{{ pickedQuantity }}</td>
+          {{#isFirst}}
+          <td class="c" rowspan="{{ rowSpan }}">{{ uOM }}</td>
+          {{/isFirst}}
+          <td class="c">{{ production }}</td>
+          <td class="c">{{ expiration }}</td>
+          <td>{{ batchLotNo }}</td>
+          {{#isFirst}}
+          <td class="c" rowspan="{{ rowSpan }}">{{ storageType }}</td>
+          {{/isFirst}}
+          <td class="c">{{ status }}</td>
+          {{#isFirst}}
+          <td rowspan="{{ rowSpan }}">{{ remarks }}</td>
+          {{/isFirst}}
+        </tr>
+        {{/transactionItems}}
+        <tr class="total">
+          <td colspan="8" class="r">TOTAL</td>
+          <td class="c">{{ totalRequiredQty }}</td>
+          <td class="c">{{ totalPickedQty }}</td>
+          <td colspan="7"></td>
+        </tr>
+      </tbody>
+    </table>
+    {{/hasPicks}}
+
+    {{^hasPicks}}
+    <!-- ORDER-PROCESS TABLE (no picks) -->
+    <table class="items">
+      <colgroup>
+        <col style="width: 4%" />
+        <col style="width: 10%" />
+        <col style="width: 10%" />
+        <col style="width: 18%" />
+        <col style="width: 6%" />
+        <col style="width: 6%" />
+        <col style="width: 6%" />
+        <col style="width: 7%" />
+        <col style="width: 7%" />
+        <col style="width: 5%" />
+        <col style="width: 10%" />
+        <col style="width: 11%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Line #</th>
+          <th>MDLI Product Code</th>
+          <th>Client Product Code</th>
+          <th>Item Description</th>
+          <th>Width (cm)</th>
+          <th>Height (cm)</th>
+          <th>Length (cm)</th>
+          <th>Net Weight (kg)</th>
+          <th>Required Qty</th>
+          <th>UOM</th>
+          <th>Storage Type</th>
+          <th>Remarks</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#transactionItems}}
+        <tr>
+          <td class="c">{{ lineNo }}</td>
+          <td class="c">{{ mDLIProductCode }}</td>
+          <td class="c">{{ clientProductCode }}</td>
+          <td>{{ itemDescription }}</td>
+          <td class="c">{{ widthCm }}</td>
+          <td class="c">{{ heightCm }}</td>
+          <td class="c">{{ lengthCm }}</td>
+          <td class="c">{{ netWeightKG }}</td>
+          <td class="c">{{ quantity }}</td>
+          <td class="c">{{ uOM }}</td>
+          <td class="c">{{ storageType }}</td>
+          <td>{{ remarks }}</td>
+        </tr>
+        {{/transactionItems}}
+        <tr class="total">
+          <td colspan="8" class="r">TOTAL</td>
+          <td class="c">{{ totalRequiredQty }}</td>
+          <td colspan="3"></td>
+        </tr>
+      </tbody>
+    </table>
+    {{/hasPicks}}
+  </body>
+</html>

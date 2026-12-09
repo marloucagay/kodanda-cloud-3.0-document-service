@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+        color: #111;
+        margin: 0 2mm;
+      }
+
+      h3 {
+        font-size: 13px;
+        margin: 14px 0 6px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+      th,
+      td {
+        border: 1px solid #434242;
+        padding: 5px 4px;
+        font-size: 10px;
+        word-wrap: break-word;
+        overflow-wrap: anywhere;
+      }
+      th {
+        text-align: center;
+      }
+      thead {
+        display: table-header-group;
+      }
+      tr {
+        page-break-inside: avoid;
+      }
+
+      table.info {
+        margin-bottom: 10px;
+      }
+      table.info td {
+        border: none;
+        padding: 3px 7px;
+        font-size: 12px;
+      }
+      table.info td.field {
+        font-weight: 700;
+      }
+
+      table.items td {
+        height: 8mm;
+      }
+      .c {
+        text-align: center;
+      }
+      .r {
+        text-align: right;
+      }
+      .total td {
+        font-weight: 700;
+        font-size: 11px;
+      }
+    </style>
+  </head>
+  <body>
+    <table class="info">
+      <colgroup>
+        <col style="width: 18%" />
+        <col style="width: 32%" />
+        <col style="width: 18%" />
+        <col style="width: 32%" />
+      </colgroup>
+      <tbody>
+        <tr>
+          <td class="field">Load Planning No.:</td>
+          <td>{{ loadPlanningNo }}</td>
+          <td class="field">Date Dispatch:</td>
+          <td>{{ dateDispatch }}</td>
+        </tr>
+        <tr>
+          <td class="field">Plate No.:</td>
+          <td>{{ plateNo }}</td>
+          <td class="field">Type of Vehicle:</td>
+          <td>{{ typeOfVehicle }}</td>
+        </tr>
+        <tr>
+          <td class="field">Driver:</td>
+          <td>{{ driver }}</td>
+          <td class="field">Helper:</td>
+          <td>{{ helper }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Transaction Items:</h3>
+    <table class="items">
+      <colgroup>
+        <col style="width: 5%" />
+        <col style="width: 10%" />
+        <col style="width: 12%" />
+        <col style="width: 17%" />
+        <col style="width: 17%" />
+        <col style="width: 17%" />
+        <col style="width: 8%" />
+        <col style="width: 14%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Line #</th>
+          <th>Reference No.</th>
+          <th>Client Name</th>
+          <th>Delivery Site</th>
+          <th>Pick-Up Site</th>
+          <th>Item Description</th>
+          <th>Quantity</th>
+          <th>Remarks</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#transactionItems}}
+        <tr>
+          {{#isFirst}}
+          <td class="c" rowspan="{{ rowSpan }}">{{ lineNo }}</td>
+          <td class="c" rowspan="{{ rowSpan }}">{{ referenceNo }}</td>
+          <td rowspan="{{ rowSpan }}">{{ clientName }}</td>
+          <td rowspan="{{ rowSpan }}">{{ deliverySite }}</td>
+          <td rowspan="{{ rowSpan }}">{{ pickUpSite }}</td>
+          {{/isFirst}}
+          <td>{{ itemDescription }}</td>
+          <td class="c">{{ quantity }}</td>
+          <td>{{ remarks }}</td>
+        </tr>
+        {{/transactionItems}}
+        <tr class="total">
+          <td colspan="6" class="r">TOTAL</td>
+          <td class="c">{{ totalQuantity }}</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

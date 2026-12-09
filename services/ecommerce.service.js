@@ -41,6 +41,30 @@ const DOCUMENT_TYPES = Object.freeze({
     },
     margin: { top: "42mm", bottom: "53mm", left: "8mm", right: "8mm" },
   },
+  inbound: {
+    templateFile: "ecom-inbound.mustache",
+    landscape: false,
+    title: "Inbound",
+    margin: { top: "40mm", bottom: "20mm", left: "8mm", right: "8mm" },
+  },
+  outbound: {
+    templateFile: "ecom-outbound.mustache",
+    landscape: false,
+    title: "Outbound",
+    margin: { top: "40mm", bottom: "20mm", left: "8mm", right: "8mm" },
+  },
+  orderProcess: {
+    templateFile: "ecom-outbound.mustache",
+    landscape: false,
+    title: "Outbound",
+    margin: { top: "40mm", bottom: "20mm", left: "8mm", right: "8mm" },
+  },
+  loadPlanning: {
+    templateFile: "ecom-load-planning.mustache",
+    landscape: false,
+    title: "Load Planning",
+    margin: { top: "40mm", bottom: "20mm", left: "8mm", right: "8mm" },
+  },
 });
 
 // HELPERS
@@ -285,9 +309,33 @@ const generateEcomCountSheetPdfBuffer = createDocumentGenerator(
   "generateEcomCountSheetPdfBuffer",
 );
 
+const generateEcomInboundPdfBuffer = createDocumentGenerator(
+  DOCUMENT_TYPES.inbound,
+  "generateEcomInboundPdfBuffer",
+);
+
+const generateEcomOutboundPdfBuffer = createDocumentGenerator(
+  DOCUMENT_TYPES.outbound,
+  "generateEcomOutboundPdfBuffer",
+);
+
+const generateEcomOrderProcessPdfBuffer = createDocumentGenerator(
+  DOCUMENT_TYPES.orderProcess,
+  "generateEcomOrderProcessPdfBuffer",
+);
+
+const generateEcomLoadPlanningPdfBuffer = createDocumentGenerator(
+  DOCUMENT_TYPES.loadPlanning,
+  "generateEcomLoadPlanningPdfBuffer",
+);
+
 module.exports = {
   generateEcomPickingListPdfBuffer,
   generateEcomBatchPdfBuffer,
   generateEcomDispatchPdfBuffer,
   generateEcomCountSheetPdfBuffer,
+  generateEcomInboundPdfBuffer,
+  generateEcomOutboundPdfBuffer,
+  generateEcomOrderProcessPdfBuffer,
+  generateEcomLoadPlanningPdfBuffer,
 };
